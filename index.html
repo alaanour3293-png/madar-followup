@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>متابعة — نظام متابعة العملاء</title>
-<meta name="description" content="متابعة: أداة عربية لمراكز التدريب والمعارض. كل عميل له موعد متابعة، وشاشة واحدة تقولك مين مستني رد النهاردة.">
+<title>متابعة — حجوزات ومواعيد وتذكير العملاء</title>
+<meta name="description" content="متابعة: أداة عربية لمراكز التدريب والمعارض. احجز المواعيد على ساعات اليوم، شوف أي ساعة مليانة وأي ساعة فيها مكان، وابعت تأكيد وتذكير واتساب في ضغطة.">
 <meta name="theme-color" content="#14243d">
-<meta property="og:title" content="متابعة — نظام متابعة العملاء">
-<meta property="og:description" content="العملاء بيبردوا لأن محدش بيكلمهم في الميعاد. متابعة بتوريك مين محتاج رد النهاردة، وبتجهّز له رسالة واتساب في ضغطة.">
+<meta property="og:title" content="متابعة — حجوزات ومواعيد وتذكير العملاء">
+<meta property="og:description" content="كل حجز له ميعاد وتذكير. متابعة بتوزّع المواعيد على ساعات اليوم، وبتجهّز رسالة تأكيد وتذكير واتساب في ضغطة.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
       <span class="mark" aria-hidden="true">م</span>
       <span class="brand-text">
         <span class="brand-name">متابعة</span>
-        <span class="brand-sub">نظام متابعة العملاء</span>
+        <span class="brand-sub">حجوزات ومواعيد وتذكير</span>
       </span>
     </div>
     <div class="topbar-actions">
@@ -42,6 +42,11 @@
   <button class="tab" data-tab="leads">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span>العملاء</span>
+  </button>
+  <button class="tab" data-tab="bookings">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span>الحجوزات</span>
+    <span class="tab-badge" id="bookings-badge" hidden>0</span>
   </button>
   <button class="tab" data-tab="today">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>

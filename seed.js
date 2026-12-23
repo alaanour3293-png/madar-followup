@@ -1,16 +1,19 @@
 /* بيانات تجريبية — أسماء وأرقام افتراضية بالكامل، مفيش أي بيانات عملاء حقيقية. */
 window.SEED = {
-  version: 1,
+  version: 2,
   workspaces: {
     training: {
       id: "training",
       label: "مركز تدريب",
       business: "مركز النخبة للتدريب",
       place: "كفر الشيخ",
-      intro: "مركز تدريب",
+      capacity: { open: 10, close: 20, perSlot: 3 },
       templates: {
         reminder: "أهلاً {name}، معاك من {business}. فاكرينك في ميعاد {date} بخصوص {interest}. تحب نأكده، ولا نغيّره لوقت يناسبك؟",
-        cold: "أهلاً {name}، أنا من {business}. حضرتك كنت سألت عن {interest} — لسه متاح، ولو تحب أبعتلك التفاصيل والمواعيد المتاحة قولّي."
+        cold: "أهلاً {name}، أنا من {business}. حضرتك كنت سألت عن {interest} — لسه متاح، ولو تحب أبعتلك التفاصيل والمواعيد المتاحة قولّي.",
+        confirm: "أهلاً {name}، تم حجز ميعادك في {business} يوم {date} الساعة {time} — {service}. مستنيينك، ولو حابب تغيّر الميعاد قولّي.",
+        dayBefore: "أهلاً {name}، فاكرينك بكرة في {business} الساعة {time} — {service}. لو الميعاد مش مناسب قولّي نغيّره.",
+        twoHours: "أهلاً {name}، ميعادك في {business} النهاردة الساعة {time} — {service}. في انتظارك."
       },
       leads: [
         {name:"محمد عبد الرحمن", phone:"01001234567", interest:"كورس إنجليزي محادثة", source:"فيسبوك", stage:"contacted", next:-4, created:-18, notes:[["اتصلت بيه، قال مشغول وهيرد الأسبوع الجاي",-12]]},
@@ -38,6 +41,30 @@ window.SEED = {
         {name:"كريم فتحي", phone:"01255668899", interest:"كورس إدارة مشروعات PMP", source:"إنستجرام", stage:"lost", next:null, created:-33, notes:[["قال السعر عالي مقارنة بمركز تاني",-20]]},
         {name:"هبة الله صابر", phone:"01066779900", interest:"كورس محادثة إنجليزي للأطفال", source:"جوجل", stage:"contacted", next:0, created:-6, notes:[["هتتكلم مع جوزها وترد",-2]]},
         {name:"أحمد سيد", phone:"01577880011", interest:"كورس برمجة بايثون", source:"زيارة مباشرة", stage:"new", next:-2, created:-4, notes:[]}
+      ],
+      bookings: [
+        {day:0, time:"10:00", lead:0, status:"confirmed", service:"مقابلة تحديد مستوى — إنجليزي"},
+        {day:0, time:"10:00", lead:1, status:"confirmed", service:"مقابلة تحديد مستوى — محاسبة"},
+        {day:0, time:"10:00", name:"سلمى عبد الرحيم", phone:"01011223344", status:"pending", service:"كورس تصميم جرافيك"},
+        {day:0, time:"11:00", lead:3, status:"confirmed", service:"مقابلة تحديد مستوى — ICDL"},
+        {day:0, time:"11:00", lead:6, status:"confirmed", service:"كورس بايثون — حصة تجريبية"},
+        {day:0, time:"13:00", lead:7, status:"pending", service:"كورس موارد بشرية"},
+        {day:0, time:"16:00", lead:8, status:"confirmed", service:"زيارة معمل الشبكات"},
+        {day:0, time:"16:00", lead:9, status:"confirmed", service:"كورس إنجليزي محادثة"},
+        {day:0, time:"16:00", lead:12, status:"pending", service:"كورس تصميم جرافيك"},
+        {day:0, time:"18:00", lead:13, status:"confirmed", service:"كورس إدارة مشروعات"},
+        {day:0, time:"18:00", lead:20, status:"confirmed", service:"كورس تصميم جرافيك"},
+        {day:1, time:"10:00", lead:19, status:"confirmed", service:"كورس شبكات — حصة أولى"},
+        {day:1, time:"10:00", lead:23, status:"pending", service:"كورس محادثة أطفال"},
+        {day:1, time:"12:00", lead:18, status:"confirmed", service:"دبلومة محاسبة — مقابلة"},
+        {day:1, time:"17:00", lead:4, status:"confirmed", service:"تسجيل مستوى أول"},
+        {day:1, time:"17:00", name:"أميرة فتحي", phone:"01122334455", status:"confirmed", service:"كورس إنجليزي محادثة"},
+        {day:1, time:"17:00", lead:15, status:"pending", service:"كورس تسويق رقمي"},
+        {day:2, time:"11:00", lead:11, status:"confirmed", service:"كورس تصميم جرافيك — متابعة"},
+        {day:2, time:"16:00", lead:16, status:"pending", service:"كورس بايثون"},
+        {day:-1, time:"12:00", name:"هالة مصطفى", phone:"01233445566", status:"came", service:"مقابلة تحديد مستوى"},
+        {day:-1, time:"12:00", name:"طارق عبد الفتاح", phone:"01344556677", status:"came", service:"كورس محادثة"},
+        {day:-1, time:"15:00", name:"ولاء سمير", phone:"01455667788", status:"noshow", service:"كورس ICDL"}
       ]
     },
     cars: {
@@ -45,10 +72,13 @@ window.SEED = {
       label: "معرض سيارات",
       business: "معرض الأمانة للسيارات",
       place: "كفر الشيخ",
-      intro: "معرض سيارات",
+      capacity: { open: 11, close: 21, perSlot: 2 },
       templates: {
         reminder: "أهلاً {name}، معاك من {business}. ميعاد معاينة {interest} يوم {date}. تحب أأكده لك؟",
-        cold: "أهلاً {name}، أنا من {business}. {interest} اللي حضرتك سألت عليها لسه متاحة، تحب أبعتلك الصور والتفاصيل؟"
+        cold: "أهلاً {name}، أنا من {business}. {interest} اللي حضرتك سألت عليها لسه متاحة، تحب أبعتلك الصور والتفاصيل؟",
+        confirm: "أهلاً {name}، تم حجز معاينة {service} في {business} يوم {date} الساعة {time}. العربية هتكون جاهزة ليك، ولو حابب تغيّر الميعاد قولّي.",
+        dayBefore: "أهلاً {name}، فاكرينك بكرة الساعة {time} في {business} لمعاينة {service}. لو الميعاد مش مناسب قولّي نغيّره.",
+        twoHours: "أهلاً {name}، معادك معانا النهاردة الساعة {time} لمعاينة {service} في {business}. في انتظارك."
       },
       leads: [
         {name:"أحمد مسعد", phone:"01003344556", interest:"تويوتا كورولا 2020 أوتوماتيك", source:"فيسبوك", stage:"negotiating", next:0, created:-20, value:850000, notes:[["فاتحني على 820 ألف، مستني رد المدير",-4]]},
@@ -71,6 +101,23 @@ window.SEED = {
         {name:"كرم عبد اللطيف", phone:"01230011445", interest:"ميتسوبيشي أتراج 2020", source:"فيسبوك", stage:"visit", next:-4, created:-10, notes:[["كان هييجي المعرض واتأخر",-4]]},
         {name:"باسم فوزي", phone:"01041122556", interest:"رينو لوجان 2021", source:"إنستجرام", stage:"new", next:1, created:-3, notes:[]},
         {name:"نور الدين صابر", phone:"01552233667", interest:"تويوتا كورولا 2019", source:"زيارة مباشرة", stage:"contacted", next:0, created:-8, notes:[["شاف العربية وسأل عن الضمان",-2]]}
+      ],
+      bookings: [
+        {day:0, time:"12:00", lead:0, status:"confirmed", service:"تويوتا كورولا 2020"},
+        {day:0, time:"12:00", lead:1, status:"confirmed", service:"هيونداي إلنترا 2022"},
+        {day:0, time:"15:00", lead:2, status:"pending", service:"نيسان صني 2021"},
+        {day:0, time:"18:00", lead:3, status:"confirmed", service:"كيا سيراتو 2019"},
+        {day:0, time:"18:00", lead:4, status:"confirmed", service:"شيفروليه أوبترا 2023"},
+        {day:0, time:"20:00", lead:5, status:"pending", service:"ميتسوبيشي أتراج 2021"},
+        {day:1, time:"13:00", lead:12, status:"confirmed", service:"هيونداي إلنترا 2020"},
+        {day:1, time:"17:00", lead:7, status:"confirmed", service:"بيجو 301 2019"},
+        {day:1, time:"17:00", name:"شادي عبد العظيم", phone:"01166778899", status:"pending", service:"كيا سيراتو 2021"},
+        {day:1, time:"19:00", lead:8, status:"confirmed", service:"فولكس فاجن بولو 2018"},
+        {day:2, time:"12:00", lead:18, status:"pending", service:"رينو لوجان 2021"},
+        {day:2, time:"16:00", lead:13, status:"confirmed", service:"نيسان صني 2019"},
+        {day:-1, time:"14:00", name:"نبيل عوض", phone:"01277889900", status:"came", service:"تويوتا كورولا 2021"},
+        {day:-1, time:"14:00", name:"عماد شوقي", phone:"01388990011", status:"came", service:"سوزوكي ديزاير 2020"},
+        {day:-1, time:"16:00", name:"مروان صبري", phone:"01499001122", status:"noshow", service:"بيجو 301 2020"}
       ]
     },
     property: {
@@ -78,10 +125,13 @@ window.SEED = {
       label: "معرض عقارات",
       business: "معرض الديار للعقارات",
       place: "كفر الشيخ",
-      intro: "معرض عقارات",
+      capacity: { open: 11, close: 20, perSlot: 2 },
       templates: {
         reminder: "أهلاً {name}، معاك من {business}. ميعاد معاينة {interest} يوم {date}. تحب نأكده؟",
-        cold: "أهلاً {name}، أنا من {business}. {interest} لسه متاحة للزيارة، تحب أبعتلك التفاصيل والصور؟"
+        cold: "أهلاً {name}، أنا من {business}. {interest} لسه متاحة للزيارة، تحب نبعتلك التفاصيل والصور؟",
+        confirm: "أهلاً {name}، تم حجز معاينة {service} في {business} يوم {date} الساعة {time}. هنكون في انتظارك، ولو حابب تغيّر الميعاد قولّي.",
+        dayBefore: "أهلاً {name}، فاكرينك بكرة الساعة {time} في {business} لمعاينة {service}. لو الميعاد مش مناسب قولّي نغيّره.",
+        twoHours: "أهلاً {name}، ميعاد المعاينة النهاردة الساعة {time} — {service} في {business}. في انتظارك."
       },
       leads: [
         {name:"محمود عيد", phone:"01003344557", interest:"شقة 120م — حي الزهور", source:"فيسبوك", stage:"visit", next:0, created:-14, value:1450000, notes:[["اتفقنا على معاينة النهاردة بعد العصر",-2]]},
@@ -100,6 +150,21 @@ window.SEED = {
         {name:"فتحي عبد الحميد", phone:"01086677880", interest:"شقة 150م — سموحة", source:"توصية", stage:"visit", next:3, created:-6, notes:[["هيجي يشوف الشقة يوم الجمعة",-2]]},
         {name:"مجدي حسين", phone:"01597788991", interest:"مكتب إداري 100م — برج النيل", source:"فيسبوك", stage:"negotiating", next:0, created:-22, notes:[["عايز يشوف عقد الصيانة",-4]]},
         {name:"يوسف الشاذلي", phone:"01018899004", interest:"فيلا 200م — كفر الشيخ", source:"جوجل", stage:"contacted", next:2, created:-9, notes:[["بعتله الفيديو الجوي للمنطقة",-4]]}
+      ],
+      bookings: [
+        {day:0, time:"11:00", lead:0, status:"confirmed", service:"شقة 120م — حي الزهور"},
+        {day:0, time:"11:00", lead:1, status:"confirmed", service:"شقة 140م — سموحة"},
+        {day:0, time:"14:00", lead:2, status:"pending", service:"فيلا 300م — طريق المحلة"},
+        {day:0, time:"17:00", lead:3, status:"confirmed", service:"محل 60م — شارع الجيش"},
+        {day:0, time:"17:00", lead:4, status:"confirmed", service:"أرض 500م — بيلا"},
+        {day:0, time:"19:00", lead:7, status:"pending", service:"مكتب إداري 80م — وسط البلد"},
+        {day:1, time:"12:00", lead:9, status:"confirmed", service:"شقة 110م — حي الأشجار"},
+        {day:1, time:"16:00", lead:11, status:"confirmed", service:"شقة 90م — بيلا"},
+        {day:1, time:"16:00", lead:13, status:"pending", service:"شقة 150م — سموحة"},
+        {day:2, time:"13:00", lead:15, status:"confirmed", service:"فيلا 200م — كفر الشيخ"},
+        {day:-1, time:"13:00", name:"سامح الديب", phone:"01288990011", status:"came", service:"شقة 130م — دسوق"},
+        {day:-1, time:"13:00", name:"أشرف عبد الحكيم", phone:"01399001122", status:"came", service:"محل 45م — شارع الجيش"},
+        {day:-1, time:"18:00", name:"رأفت السيد", phone:"01400112233", status:"noshow", service:"مكتب إداري 100م — برج النيل"}
       ]
     }
   }
